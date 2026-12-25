@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a4a3e"/>
+      <stop offset="0.48" stop-color="#1e382e"/>
+      <stop offset="1" stop-color="#152a22"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#fbf6ea"/>
+      <stop offset="1" stop-color="#e7dbc2"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#f6ce7d"/>
+      <stop offset="1" stop-color="#dea23f"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ef9d77"/>
+      <stop offset="1" stop-color="#d86849"/>
+    </linearGradient>
+    <linearGradient id="jade" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#61ad92"/>
+      <stop offset="1" stop-color="#2c7861"/>
+    </linearGradient>
+    <clipPath id="outer">
+      <rect x="56" y="56" width="912" height="912" rx="224"/>
+    </clipPath>
+  </defs>
+
+  <rect x="56" y="56" width="912" height="912" rx="224" fill="url(#bg)"/>
+
+  <g clip-path="url(#outer)" fill="none">
+    <circle cx="838" cy="176" r="310" stroke="#f0ca7d" stroke-opacity="0.11" stroke-width="3"/>
+    <circle cx="838" cy="176" r="210" stroke="#f0ca7d" stroke-opacity="0.08" stroke-width="3"/>
+    <circle cx="152" cy="884" r="270" fill="#438d76" fill-opacity="0.12"/>
+    <rect x="84" y="84" width="856" height="856" rx="202" stroke="#fff4dc" stroke-opacity="0.12" stroke-width="3"/>
+  </g>
+
+  <!-- Tile shadows -->
+  <g fill="#07150f" fill-opacity="0.28">
+    <rect x="297" y="307" width="200" height="200" rx="48"/>
+    <rect x="527" y="307" width="200" height="200" rx="48"/>
+    <rect x="297" y="537" width="200" height="200" rx="48"/>
+    <rect x="527" y="537" width="200" height="200" rx="48"/>
+  </g>
+
+  <!-- Four tile mark, fitting inside the adaptive icon safe zone -->
+  <g>
+    <rect x="297" y="298" width="200" height="200" rx="48" fill="url(#cream)"/>
+    <rect x="527" y="298" width="200" height="200" rx="48" fill="url(#gold)"/>
+    <rect x="297" y="528" width="200" height="200" rx="48" fill="url(#coral)"/>
+    <rect x="527" y="528" width="200" height="200" rx="48" fill="url(#jade)"/>
+  </g>
+
+  <!-- Soft top highlights -->
+  <g fill="none" stroke="#ffffff" stroke-linecap="round">
+    <path d="M325 316h92" stroke-opacity="0.58" stroke-width="7"/>
+    <path d="M555 316h92" stroke-opacity="0.36" stroke-width="7"/>
+    <path d="M325 546h92" stroke-opacity="0.3" stroke-width="7"/>
+    <path d="M555 546h92" stroke-opacity="0.25" stroke-width="7"/>
+  </g>
+
+  <!-- Small inner shine accents -->
+  <circle cx="447" cy="451" r="8" fill="#566359" fill-opacity="0.32"/>
+  <circle cx="677" cy="451" r="8" fill="#fff7dd" fill-opacity="0.6"/>
+  <circle cx="447" cy="681" r="8" fill="#fff3df" fill-opacity="0.62"/>
+  <circle cx="677" cy="681" r="8" fill="#e8fff1" fill-opacity="0.55"/>
+</svg>

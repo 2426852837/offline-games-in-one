@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-ssr
+.tmp
+.npm-cache
+.gradle
+coverage
+*.tsbuildinfo
+*.local
+.DS_Store
+android/keystore.properties
+android/keystore/
+artifacts/
+docs/previews/

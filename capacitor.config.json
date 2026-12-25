@@ -1,0 +1,9 @@
+{
+  "appId": "com.diesu.offlinegames",
+  "appName": "离线游戏合集",
+  "webDir": "dist",
+  "backgroundColor": "#f2eee4",
+  "android": {
+    "adjustMarginsForEdgeToEdge": "auto"
+  }
+}

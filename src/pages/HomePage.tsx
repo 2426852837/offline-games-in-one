@@ -1,0 +1,125 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowRightIcon } from '@/components/icons'
+import { loadBestScore, loadSession } from '@/games/2048/storage'
+import '@/styles/home.css'
+
+interface HomeSnapshot {
+  best: number
+  hasProgress: boolean
+}
+
+const MINI_BOARD = [
+  2, 2, 0, 0,
+  0, 4, 0, 0,
+  0, 0, 8, 0,
+  0, 0, 0, 16,
+] as const
+
+const UPCOMING_GAMES = [
+  { name: '扫雷', english: 'MINESWEEPER' },
+  { name: '数独', english: 'SUDOKU' },
+  { name: '数字华容道', english: 'SLIDING PUZZLE' },
+] as const
+
+const numberFormatter = new Intl.NumberFormat('zh-CN')
+
+function readSnapshot(): HomeSnapshot {
+  const session = loadSession()
+  return {
+    best: loadBestScore(),
+    hasProgress: session !== null && session.state.moves > 0,
+  }
+}
+
+export function HomePage() {
+  const [snapshot] = useState(readSnapshot)
+  const bestLabel = snapshot.best > 0 ? numberFormatter.format(snapshot.best) : '暂无'
+
+  return (
+    <main className="home" aria-labelledby="home-title">
+      <section className="home-hero">
+        <p className="eyebrow">
+          <span className="eyebrow__line" aria-hidden="true" />
+          离线游戏合集
+          <span className="eyebrow__slash" aria-hidden="true">
+            /
+          </span>
+          PICK A GAME
+        </p>
+        <h1 id="home-title" className="home-title" tabIndex={-1}>
+          今天，
+          <br />
+          <span>玩点什么？</span>
+        </h1>
+        <p className="home-hero__copy">不用登录，打开就玩。选一款，马上开始。</p>
+      </section>
+
+      <section className="shelf" aria-labelledby="shelf-title">
+        <div className="shelf__head">
+          <h2 id="shelf-title">选择游戏</h2>
+          <span>1 款可玩</span>
+        </div>
+
+        <Link
+          className="game-card game-card--2048"
+          to="/2048"
+          aria-label={`${snapshot.hasProgress ? '继续' : '开始'} 2048，数字合并游戏`}
+        >
+          <div className="game-card__top">
+            <span className="game-card__index">01</span>
+            <span className="game-card__type">
+              数字合并 <small>NUMBER MERGE</small>
+            </span>
+            <span className="game-card__status">
+              <i aria-hidden="true" />
+              可玩
+            </span>
+          </div>
+
+          <div className="game-card__main">
+            <div className="game-card__copy">
+              <h3 className="game-card__title">
+                2048
+                <span aria-hidden="true">.</span>
+              </h3>
+              <p className="game-card__desc">滑动方块，让相同的数字相遇。</p>
+            </div>
+            <div className="mini-board" aria-hidden="true">
+              {MINI_BOARD.map((value, index) => (
+                <span
+                  key={index}
+                  className={`mini-board__cell${value ? ` mini-board__cell--${value}` : ''}`}
+                >
+                  {value || ''}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="game-card__bottom">
+            <span className="game-card__best">
+              最佳 <strong>{bestLabel}</strong>
+            </span>
+            <span className="game-card__cta">
+              {snapshot.hasProgress ? '继续上局' : '开始游戏'}
+              <ArrowRightIcon />
+            </span>
+          </div>
+        </Link>
+
+        <div className="upcoming" aria-label="更多游戏筹备中">
+          {UPCOMING_GAMES.map((game) => (
+            <div key={game.name} className="coming-card">
+              <span className="coming-card__name">{game.name}</span>
+              <span className="coming-card__en">{game.english}</span>
+              <span className="coming-card__tag">筹备中</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <p className="home__note">进度自动保存在本机</p>
+    </main>
+  )
+}
