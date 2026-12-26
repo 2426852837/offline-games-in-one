@@ -87,3 +87,21 @@ export function PlayIcon(props: IconProps) {
     </svg>
   )
 }
+
+export function PencilIcon(props: IconProps) {
+  return (
+    <svg {...shared} {...props}>
+      <path d="m4 20 4.3-.9L19 8.3a2.1 2.1 0 0 0 0-3l-.3-.3a2.1 2.1 0 0 0-3 0L4.9 15.8 4 20Z" />
+      <path d="m14.5 6.5 3 3" />
+    </svg>
+  )
+}
+
+export function EraserIcon(props: IconProps) {
+  return (
+    <svg {...shared} {...props}>
+      <path d="M8.5 20 4 15.5a1.5 1.5 0 0 1 0-2.1L14.5 3a2 2 0 0 1 2.8 0l3 3a2 2 0 0 1 0 2.8L9.4 20H20" />
+      <path d="m9 8 7 7" />
+    </svg>
+  )
+}

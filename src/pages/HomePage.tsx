@@ -23,8 +23,9 @@ const MINE_MINI_BOARD = [
   'hidden', '2', 'hidden', 'hidden',
 ] as const
 
+const SUDOKU_MINI_BOARD = [5, 3, 7, 6, 0, 2, 0, 8, 4] as const
+
 const UPCOMING_GAMES = [
-  { name: '数独', english: 'SUDOKU' },
   { name: '数字华容道', english: 'SLIDING PUZZLE' },
 ] as const
 
@@ -64,7 +65,7 @@ export function HomePage() {
       <section className="shelf" aria-labelledby="shelf-title">
         <div className="shelf__head">
           <h2 id="shelf-title">选择游戏</h2>
-          <span>2 款可玩</span>
+          <span>3 款可玩</span>
         </div>
 
         <Link
@@ -162,6 +163,53 @@ export function HomePage() {
 
           <div className="game-card__bottom">
             <span className="game-card__best">3 种难度 + 自定义</span>
+            <span className="game-card__cta">
+              进入游戏
+              <ArrowRightIcon />
+            </span>
+          </div>
+        </Link>
+
+        <Link
+          className="game-card game-card--sudoku game-card--compact"
+          to="/sudoku"
+          aria-label="进入数独游戏"
+        >
+          <div className="game-card__top">
+            <span className="game-card__index">03</span>
+            <span className="game-card__type">
+              逻辑填数 <small>SUDOKU</small>
+            </span>
+            <span className="game-card__status">
+              <i aria-hidden="true" />
+              可玩
+            </span>
+          </div>
+
+          <div className="game-card__main">
+            <div className="game-card__copy">
+              <h3 className="game-card__title">
+                数独
+                <span aria-hidden="true">.</span>
+              </h3>
+              <p className="game-card__desc">每一格，都有答案。</p>
+            </div>
+            <div className="mini-sudoku" aria-hidden="true">
+              {SUDOKU_MINI_BOARD.map((value, index) => (
+                <span
+                  key={index}
+                  className={`mini-sudoku__cell${
+                    value === 0 ? ' mini-sudoku__cell--empty' : ''
+                  }`}
+                >
+                  {value || ''}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="game-card__bottom">
+            <span className="game-card__best">3 种难度</span>
             <span className="game-card__cta">
               进入游戏
               <ArrowRightIcon />

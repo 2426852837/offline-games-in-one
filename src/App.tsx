@@ -14,6 +14,7 @@ import {
 } from 'react-router-dom'
 import { Game2048 } from '@/games/2048/Game2048'
 import { Minesweeper } from '@/games/minesweeper/Minesweeper'
+import { Sudoku } from '@/games/sudoku/Sudoku'
 import { HomePage } from '@/pages/HomePage'
 
 interface GameRoute {
@@ -32,6 +33,11 @@ const GAMES: GameRoute[] = [
     slug: 'minesweeper',
     title: '扫雷 · 离线游戏合集',
     Component: Minesweeper,
+  },
+  {
+    slug: 'sudoku',
+    title: '数独 · 离线游戏合集',
+    Component: Sudoku,
   },
 ]
 
