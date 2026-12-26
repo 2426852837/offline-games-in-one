@@ -51,3 +51,39 @@ export function ArrowRightIcon(props: IconProps) {
     </svg>
   )
 }
+
+export function FlagIcon(props: IconProps) {
+  return (
+    <svg {...shared} {...props}>
+      <path d="M6 21V4" />
+      <path d="M6 5c3-1.8 5 1.8 8 0s4-1 4-1v9c-2 0-4-1.8-7 0s-5 0-5 0" />
+    </svg>
+  )
+}
+
+export function MineIcon(props: IconProps) {
+  return (
+    <svg {...shared} {...props}>
+      <circle cx="12" cy="12" r="4.7" fill="currentColor" stroke="none" />
+      <path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" />
+      <path d="m5.4 5.4 2.7 2.7M15.9 15.9l2.7 2.7M18.6 5.4l-2.7 2.7M8.1 15.9l-2.7 2.7" />
+    </svg>
+  )
+}
+
+export function PauseIcon(props: IconProps) {
+  return (
+    <svg {...shared} {...props}>
+      <rect x="7" y="5" width="3" height="14" rx="1" fill="currentColor" stroke="none" />
+      <rect x="14" y="5" width="3" height="14" rx="1" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}
+
+export function PlayIcon(props: IconProps) {
+  return (
+    <svg {...shared} {...props}>
+      <path d="M8 5.2 19 12 8 18.8Z" fill="currentColor" stroke="none" />
+    </svg>
+  )
+}

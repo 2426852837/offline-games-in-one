@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRightIcon } from '@/components/icons'
+import { ArrowRightIcon, FlagIcon } from '@/components/icons'
 import { loadBestScore, loadSession } from '@/games/2048/storage'
 import '@/styles/home.css'
 
@@ -16,8 +16,14 @@ const MINI_BOARD = [
   0, 0, 0, 16,
 ] as const
 
+const MINE_MINI_BOARD = [
+  'hidden', 'hidden', '1', 'hidden',
+  'hidden', 'flag', 'hidden', '2',
+  '1', 'hidden', 'hidden', 'hidden',
+  'hidden', '2', 'hidden', 'hidden',
+] as const
+
 const UPCOMING_GAMES = [
-  { name: '扫雷', english: 'MINESWEEPER' },
   { name: '数独', english: 'SUDOKU' },
   { name: '数字华容道', english: 'SLIDING PUZZLE' },
 ] as const
@@ -58,7 +64,7 @@ export function HomePage() {
       <section className="shelf" aria-labelledby="shelf-title">
         <div className="shelf__head">
           <h2 id="shelf-title">选择游戏</h2>
-          <span>1 款可玩</span>
+          <span>2 款可玩</span>
         </div>
 
         <Link
@@ -103,6 +109,61 @@ export function HomePage() {
             </span>
             <span className="game-card__cta">
               {snapshot.hasProgress ? '继续上局' : '开始游戏'}
+              <ArrowRightIcon />
+            </span>
+          </div>
+        </Link>
+
+        <Link
+          className="game-card game-card--minesweeper game-card--compact"
+          to="/minesweeper"
+          aria-label="进入扫雷游戏"
+        >
+          <div className="game-card__top">
+            <span className="game-card__index">02</span>
+            <span className="game-card__type">
+              推理排雷 <small>MINESWEEPER</small>
+            </span>
+            <span className="game-card__status">
+              <i aria-hidden="true" />
+              可玩
+            </span>
+          </div>
+
+          <div className="game-card__main">
+            <div className="game-card__copy">
+              <h3 className="game-card__title">
+                扫雷
+                <span aria-hidden="true">.</span>
+              </h3>
+              <p className="game-card__desc">翻开安全格，避开所有的雷。</p>
+            </div>
+            <div className="mini-mines" aria-hidden="true">
+              {MINE_MINI_BOARD.map((cell, index) =>
+                cell === 'flag' ? (
+                  <span key={index} className="mini-mines__cell mini-mines__cell--flag">
+                    <FlagIcon />
+                  </span>
+                ) : (
+                  <span
+                    key={index}
+                    className={`mini-mines__cell${
+                      cell === 'hidden'
+                        ? ' mini-mines__cell--hidden'
+                        : ` mini-mines__cell--open mini-mines__cell--n${cell}`
+                    }`}
+                  >
+                    {cell === 'hidden' ? '' : cell}
+                  </span>
+                ),
+              )}
+            </div>
+          </div>
+
+          <div className="game-card__bottom">
+            <span className="game-card__best">3 种难度 + 自定义</span>
+            <span className="game-card__cta">
+              进入游戏
               <ArrowRightIcon />
             </span>
           </div>

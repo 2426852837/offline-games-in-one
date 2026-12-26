@@ -3,7 +3,10 @@
   "appName": "离线游戏合集",
   "webDir": "dist",
   "backgroundColor": "#f2eee4",
-  "android": {
-    "adjustMarginsForEdgeToEdge": "auto"
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover"
+    }
   }
 }

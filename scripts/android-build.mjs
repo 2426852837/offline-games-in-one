@@ -5,9 +5,9 @@
  * `npm run android:release` / `npm run android:debug` run `android:sync`
  * first and then call this script. The script discovers the Android SDK and
  * Android Studio's bundled JDK, keeps Gradle caches inside this project, and
- * falls back to the wrapper when a local Gradle 8.11.1 is not available.
+ * uses a cached Gradle only when it matches the wrapper version.
  */
-import { existsSync, mkdirSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { delimiter, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -75,10 +75,16 @@ env.GRADLE_USER_HOME ??= join(root, '.gradle')
 env.ANDROID_USER_HOME ??= join(root, '.tmp', 'android-home')
 mkdirSync(env.ANDROID_USER_HOME, { recursive: true })
 
+const wrapperProperties = readFileSync(
+  join(androidDir, 'gradle', 'wrapper', 'gradle-wrapper.properties'),
+  'utf8',
+)
+const wrapperVersion = wrapperProperties.match(/gradle-([\d.]+)-(?:all|bin)\.zip/)?.[1]
 const localGradle = (() => {
   const runtime = join(env.GRADLE_USER_HOME, 'runtime')
   if (!existsSync(runtime)) return null
   for (const entry of readdirSync(runtime).sort().reverse()) {
+    if (wrapperVersion && entry !== `gradle-${wrapperVersion}`) continue
     if (!entry.startsWith('gradle-')) continue
     const executable = join(runtime, entry, 'bin', process.platform === 'win32' ? 'gradle.bat' : 'gradle')
     if (existsSync(executable)) return executable
@@ -90,7 +96,7 @@ const gradle = localGradle ?? join(androidDir, process.platform === 'win32' ? 'g
 const args = []
 
 // Some networks make dl.google.com's aapt2 download unreliable. On a local
-// developer machine the same major build-tools' aapt2 can be used instead.
+// developer machine the highest installed build-tools' aapt2 can be used instead.
 // Set AAPT2_PATH to choose a specific binary, or remove build-tools to let
 // Android Gradle Plugin download its exact version normally.
 const aapt2Override = (() => {
@@ -101,7 +107,6 @@ const aapt2Override = (() => {
     b.localeCompare(a, undefined, { numeric: true }),
   )
   for (const version of versions) {
-    if (!version.startsWith('35.')) continue
     const candidate = join(buildTools, version, process.platform === 'win32' ? 'aapt2.exe' : 'aapt2')
     if (existsSync(candidate) && statSync(candidate).isFile()) return candidate
   }
