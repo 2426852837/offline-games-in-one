@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type PointerEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { RestartIcon } from '@/components/icons'
 import {
   WATERMELON_DANGER_LINE,
@@ -33,6 +33,7 @@ export function Watermelon() {
     newGame,
   } = useWatermelonGame()
   const [aimX, setAimX] = useState(WATERMELON_WORLD_WIDTH / 2)
+  const activePointerRef = useRef<number | null>(null)
   const safeAimX = clampWatermelonAimX(aimX, currentTier)
   const currentRadius = getWatermelonTier(currentTier).radius
   const currentArtShift = getWatermelonCollisionShape(currentTier)
@@ -55,7 +56,7 @@ export function Watermelon() {
     message = '已经合成大西瓜！继续挑战更高分。'
     messageTone = ' is-won'
   } else {
-    message = '移动指针选位置，点按棋盘投放；相同水果碰撞后会合成。'
+    message = '按住并左右拖动选位置，松手投放；相同水果碰撞后会合成。'
   }
 
   useEffect(() => {
@@ -101,20 +102,51 @@ export function Watermelon() {
   }
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (gameOver || (event.pointerType === 'mouse' && event.buttons !== 0)) {
+    if (gameOver) {
+      return
+    }
+    if (activePointerRef.current !== null) {
+      if (event.pointerId !== activePointerRef.current) {
+        return
+      }
+    } else if (event.pointerType !== 'mouse' || event.buttons !== 0) {
       return
     }
     setAimX(getPointerAim(event.clientX))
   }
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === 'mouse' && event.button !== 0) {
+    if (
+      gameOver ||
+      activePointerRef.current !== null ||
+      (event.pointerType === 'mouse' && event.button !== 0)
+    ) {
+      return
+    }
+    event.preventDefault()
+    activePointerRef.current = event.pointerId
+    event.currentTarget.setPointerCapture(event.pointerId)
+    setAimX(getPointerAim(event.clientX))
+  }
+
+  const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    if (activePointerRef.current !== event.pointerId) {
       return
     }
     event.preventDefault()
     const target = getPointerAim(event.clientX)
     setAimX(target)
+    activePointerRef.current = null
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId)
+    }
     dropAt(target)
+  }
+
+  const handlePointerCancel = (event: PointerEvent<HTMLDivElement>) => {
+    if (activePointerRef.current === event.pointerId) {
+      activePointerRef.current = null
+    }
   }
 
   const aimPercent = (safeAimX / WATERMELON_WORLD_WIDTH) * 100
@@ -184,9 +216,13 @@ export function Watermelon() {
             ref={worldRef}
             role="application"
             tabIndex={0}
-            aria-label="水果棋盘。方向键左右移动落点，空格或回车投放。相同水果碰撞后会合成。"
+            aria-label="水果棋盘。按住并左右拖动选择落点，松手投放；方向键移动，空格或回车投放。相同水果碰撞后会合成。"
             onPointerMove={handlePointerMove}
             onPointerDown={handlePointerDown}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerCancel}
+            onLostPointerCapture={handlePointerCancel}
+            onContextMenu={(event) => event.preventDefault()}
           >
             <div
               className="watermelon-guide"
