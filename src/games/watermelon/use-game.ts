@@ -409,6 +409,14 @@ export function useWatermelonGame() {
       if (removedUids.length === 0) {
         return
       }
+      // A merged body can lose its only contact with a sleeping stack. Matter
+      // only wakes bodies through active collisions, so explicitly wake every
+      // survivor here; gravity will settle the newly unsupported fruit again.
+      for (const body of runtime.fruitBodies.values()) {
+        if (body.isSleeping) {
+          Matter.Sleeping.set(body, false)
+        }
+      }
       const removed = new Set(removedUids)
       commitGame((current) => {
         const score = current.score + scoreGain

@@ -2,7 +2,7 @@
 
 面向离线游戏合集的第一阶段实现。目前有 **游戏大厅首页、2048、扫雷、数独、数字华容道与合成大西瓜 H5，以及已签名的 Capacitor 9 Android release 壳**。尚未添加 iOS 工程。
 
-源码仓库不存放截图、APK、构建产物或签名密钥；已发布的 APK 可从 [GitHub Releases](https://github.com/2426852837/offline-games-in-one/releases) 查看。GitHub 最新发布仍为 `v0.4.0`，不包含新增的合成大西瓜；当前源码已更新到 `0.5.1`，并在本机完成签名 release 构建，尚未上传新的 GitHub Release。
+源码仓库不存放截图、APK、构建产物或签名密钥；已发布的 APK 可从 [GitHub Releases](https://github.com/2426852837/offline-games-in-one/releases) 查看。GitHub 最新发布仍为 `v0.4.0`，不包含新增的合成大西瓜；当前源码已更新到 `0.5.2`，并在本机完成签名 release 构建，尚未上传新的 GitHub Release。
 
 ## 已实现
 
@@ -87,32 +87,32 @@ Hash 路由实际地址为首页 `#/`、2048 页 `#/2048`、扫雷页 `#/mineswe
 - 初始水果从最小的 5 种中随机给出，同时显示下一个。鼠标或触摸按住并左右拖动选择落点，松手投放；键盘用左右方向键移动落点，空格或回车投放。
 - 两个相同水果碰撞后合成为下一级并增加分数；两个大西瓜碰撞会一起消失并获得 120 分。合成时新水果会有弹入动画，约 0.28 秒内不会再次参与合成；期间碰到同种水果会在动画后继续连锁合成。
 - 棋盘上方有危险线；停住的果实顶部越过危险线并持续约 1.8 秒即本局结束，显示本局得分、最高分和「再来一局」。
-- 使用 Matter.js 与固定 60Hz 步进；每个水果从 FruitArt 的可见像素轮廓提取约 13–20 个顶点的凸多边形碰撞体，并按质心对齐，不同大小的水果接触时不再被过大的圆形碰撞范围隔开。弹性略高、空气阻力和摩擦略低，让撞击后的惯性更明显。分数、最高分、当前和下一个水果以及棋盘姿态自动保存在本机，刷新后继续。
+- 使用 Matter.js 与固定 60Hz 步进；每个水果从 FruitArt 的可见像素轮廓提取约 13–20 个顶点的凸多边形碰撞体，并按质心对齐，不同大小的水果接触时不再被过大的圆形碰撞范围隔开。弹性略高、空气阻力和摩擦略低，让撞击后的惯性更明显；每次合成后会唤醒全部存活水果，避免底部水果合成后上方水果因睡眠而悬空。分数、最高分、当前和下一个水果以及棋盘姿态自动保存在本机，刷新后继续。
 
 ## Android Release 包
 
-当前源码版本为 **0.5.1**（versionCode `6`）。0.5.1 已在本机完成签名 release 构建，尚未上传 GitHub Release；本地产物为 `artifacts/offline-games-0.5.1-release.apk`。
+当前源码版本为 **0.5.2**（versionCode `7`）。0.5.2 已在本机完成签名 release 构建，尚未上传 GitHub Release；本地产物为 `artifacts/offline-games-0.5.2-release.apk`。
 
 | 项目 | 值 |
 | --- | --- |
 | 应用名 | 离线游戏合集 |
 | 应用 ID | `com.diesu.offlinegames` |
-| 版本 | `0.5.1`（versionCode `6`） |
+| 版本 | `0.5.2`（versionCode `7`） |
 | 最低系统 | Android 8.0（API 26） |
 | 编译 / 目标 SDK | API 37 |
 | 签名证书 | `CN=Offline Games, O=Diesu, C=CN` |
 | 证书 SHA-256 | `11393392eb34ee5f463b23f1040c789095667e472576086a12ab5643aed3c2d7` |
-| APK 大小 | `1,600,403` 字节 |
-| APK SHA-256 | `b7382e248f25b58e1351043296b11513672744327d69cd555502bb8853a0a45d` |
+| APK 大小 | `1,600,427` 字节 |
+| APK SHA-256 | `b164fc443fb0418646703b7ab95d7c9b1e1d25a3dd469d3879ce24c24380ac52` |
 
-0.5.1 使用 v2 签名，非 debuggable，未申请 `INTERNET` 权限，包含 Capacitor 9.2.1、2048、扫雷、数独、数字华容道和合成大西瓜。校验和安装：
+0.5.2 使用 v2 签名，非 debuggable，未申请 `INTERNET` 权限，包含 Capacitor 9.2.1、2048、扫雷、数独、数字华容道和合成大西瓜。校验和安装：
 
 ```bash
-shasum -a 256 offline-games-0.5.1-release.apk
-adb install -r offline-games-0.5.1-release.apk
+shasum -a 256 offline-games-0.5.2-release.apk
+adb install -r offline-games-0.5.2-release.apk
 ```
 
-GitHub 上目前最新已发布的是 [`v0.4.0`](https://github.com/2426852837/offline-games-in-one/releases/tag/v0.4.0)：Capacitor 9.2.1，versionCode 4，包含 2048、扫雷、数独和数字华容道，尚未包含合成大西瓜。`v0.5.1` 的 APK 已在本机生成，尚未上传 Release。
+GitHub 上目前最新已发布的是 [`v0.4.0`](https://github.com/2426852837/offline-games-in-one/releases/tag/v0.4.0)：Capacitor 9.2.1，versionCode 4，包含 2048、扫雷、数独和数字华容道，尚未包含合成大西瓜。`v0.5.2` 的 APK 已在本机生成，尚未上传 Release。
 
 如需开发调试，可运行 `npm run android:debug` 在本地生成调试包，不随仓库分发。debug 与 release 使用不同证书，同一设备需要先卸载 debug 包再安装 release 包。
 
@@ -152,7 +152,7 @@ npm run android:open     # 用 Android Studio 打开工程
 
 首次构建需要联网下载 Gradle 和 Maven 依赖。构建脚本会自动寻找 Android SDK 与 Android Studio 自带的 JDK，也可以在环境中覆盖 `ANDROID_HOME` / `JAVA_HOME`。
 
-Android 16（API 36）模拟器已验证 0.5.1 release APK：从 0.5.0 覆盖安装升级、飞行模式冷启动、首页 5 款可玩、进入合成大西瓜后长按拖动并在松手时投放水果。此前版本也验证了 2048、扫雷、数独、数字华容道的完成、暂停、续局和滑块移动流程。
+Android 16（API 36）模拟器已验证 0.5.2 APK 从 0.5.1 覆盖安装升级和飞行模式冷启动；上一版已验证首页 5 款可玩、进入合成大西瓜后长按拖动并在松手时投放水果。此前版本也验证了 2048、扫雷、数独、数字华容道的完成、暂停、续局和滑块移动流程。
 
 ## 本地运行
 

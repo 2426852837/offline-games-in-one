@@ -1,7 +1,7 @@
 {
   "name": "offline-games-in-one",
   "private": true,
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "离线游戏合集：从 2048 开始，用 React + Vite 构建的轻量 H5 游戏。",
   "type": "module",
   "engines": {
