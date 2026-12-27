@@ -25,9 +25,7 @@ const MINE_MINI_BOARD = [
 
 const SUDOKU_MINI_BOARD = [5, 3, 7, 6, 0, 2, 0, 8, 4] as const
 
-const UPCOMING_GAMES = [
-  { name: '数字华容道', english: 'SLIDING PUZZLE' },
-] as const
+const SLIDING_MINI_BOARD = [1, 2, 3, 4, 0, 5, 7, 8, 6] as const
 
 const numberFormatter = new Intl.NumberFormat('zh-CN')
 
@@ -65,7 +63,7 @@ export function HomePage() {
       <section className="shelf" aria-labelledby="shelf-title">
         <div className="shelf__head">
           <h2 id="shelf-title">选择游戏</h2>
-          <span>3 款可玩</span>
+          <span>4 款可玩</span>
         </div>
 
         <Link
@@ -217,15 +215,52 @@ export function HomePage() {
           </div>
         </Link>
 
-        <div className="upcoming" aria-label="更多游戏筹备中">
-          {UPCOMING_GAMES.map((game) => (
-            <div key={game.name} className="coming-card">
-              <span className="coming-card__name">{game.name}</span>
-              <span className="coming-card__en">{game.english}</span>
-              <span className="coming-card__tag">筹备中</span>
+        <Link
+          className="game-card game-card--sliding game-card--compact"
+          to="/sliding-puzzle"
+          aria-label="进入数字华容道游戏"
+        >
+          <div className="game-card__top">
+            <span className="game-card__index">04</span>
+            <span className="game-card__type">
+              滑块拼图 <small>SLIDING PUZZLE</small>
+            </span>
+            <span className="game-card__status">
+              <i aria-hidden="true" />
+              可玩
+            </span>
+          </div>
+
+          <div className="game-card__main">
+            <div className="game-card__copy">
+              <h3 className="game-card__title">
+                数字华容道
+                <span aria-hidden="true">.</span>
+              </h3>
+              <p className="game-card__desc">滑动数字，把顺序找回来。</p>
             </div>
-          ))}
-        </div>
+            <div className="mini-sliding" aria-hidden="true">
+              {SLIDING_MINI_BOARD.map((value, index) => (
+                <span
+                  key={index}
+                  className={`mini-sliding__cell${
+                    value === 0 ? ' mini-sliding__cell--empty' : ''
+                  }`}
+                >
+                  {value || ''}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="game-card__bottom">
+            <span className="game-card__best">3 种尺寸 + 自定义</span>
+            <span className="game-card__cta">
+              进入游戏
+              <ArrowRightIcon />
+            </span>
+          </div>
+        </Link>
       </section>
 
       <p className="home__note">进度自动保存在本机</p>

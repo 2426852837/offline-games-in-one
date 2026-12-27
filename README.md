@@ -1,15 +1,16 @@
 # 离线游戏合集
 
-面向离线游戏合集的第一阶段实现。目前有 **游戏大厅首页、2048、扫雷与数独 H5，以及已签名的 Capacitor 9 Android release 壳**。尚未添加 iOS 工程。
+面向离线游戏合集的第一阶段实现。目前有 **游戏大厅首页、2048、扫雷、数独与数字华容道 H5，以及已签名的 Capacitor 9 Android release 壳**。尚未添加 iOS 工程。
 
-源码仓库不存放截图、APK、构建产物或签名密钥；已发布的 APK 可从 [GitHub Releases](https://github.com/2426852837/offline-games-in-one/releases) 查看。当前源码与本地 release 构建为 `0.3.0`，尚未上传新的 GitHub Release。
+源码仓库不存放截图、APK、构建产物或签名密钥；已发布的 APK 可从 [GitHub Releases](https://github.com/2426852837/offline-games-in-one/releases) 查看。当前源码与本地 release 构建为 `0.4.0`，尚未上传新的 GitHub Release。
 
 ## 已实现
 
-- 游戏大厅首页：2048、扫雷与数独可点击进入，游戏页可返回大厅；数字华容道以筹备中卡片占位。
+- 游戏大厅首页：2048、扫雷、数独与数字华容道均可点击进入，游戏页可返回大厅。
 - 扫雷：初级（9×9 / 10 雷）、中级（16×16 / 40 雷）、高级（30×16 / 99 雷），以及自定义行、列、雷数的模式。
 - 扫雷首次点击必定安全；支持翻开、标记模式/右键插旗、双击数字展开、计时、剩余雷数、胜负判断、暂停和本机续局。各难度保留自己的进度；高级放大后仅纵向滚动。
 - 数独：简单 / 中等 / 困难三档（40 / 32 / 26 个已知数），每局都生成并校验唯一解；支持选格填数、笔记、擦除、撤销、冲突提示、计时、完成判定和各难度独立本机续局。
+- 数字华容道：3×3、5×5、7×7 三种预设，自定义模式通过输入框填写 2–10 的正方形棋盘边长；支持点击相邻数字、方向键、步数、计时、撤销、新局和完成判定。
 - 返回大厅后，2048 卡片显示最佳成绩，并可从「继续上局」回到当前棋盘。
 - 完整 2048 规则：单次合并、90% 生成 2 / 10% 生成 4、胜利与结束判断、胜利后继续挑战。
 - 触屏滑动、方向键、`W A S D` 均可移动方块。
@@ -43,9 +44,10 @@
 | `/2048` | 2048 |
 | `/minesweeper` | 扫雷 |
 | `/sudoku` | 数独 |
+| `/sliding-puzzle` | 数字华容道 |
 | 其他路径 | 重定向到游戏大厅 |
 
-Hash 路由实际地址为首页 `#/`、2048 页 `#/2048`、扫雷页 `#/minesweeper`、数独页 `#/sudoku`。H5 静态部署不需要服务器 rewrite，刷新或直接访问游戏地址都能进入对应页面。
+Hash 路由实际地址为首页 `#/`、2048 页 `#/2048`、扫雷页 `#/minesweeper`、数独页 `#/sudoku`、数字华容道页 `#/sliding-puzzle`。H5 静态部署不需要服务器 rewrite，刷新或直接访问游戏地址都能进入对应页面。
 
 ### 扫雷规则与配置
 
@@ -68,29 +70,37 @@ Hash 路由实际地址为首页 `#/`、2048 页 `#/2048`、扫雷页 `#/mineswe
 - 支持擦除、最多 50 步撤销、计时、完成判定；各难度独立保存进度和用时，切换难度或刷新页面后继续。
 - 键盘还支持方向键移动、`N` 切换笔记、`Backspace` 擦除、`Ctrl/Cmd+Z` 撤销。
 
+### 数字华容道规则与配置
+
+- 预设 3×3、5×5、7×7；自定义模式通过输入框填写边长，支持 2–10（最大 10×10），并实时校验。
+- 每局随机打乱后校验可解性；点击空位上下左右相邻的数字，或按方向键让数字滑入空位。
+- 显示步数与用时；完整还原后停表并禁用操作。支持最多 100 步撤销、`Ctrl/Cmd+Z` 撤销和同尺寸新局。
+- 各模式独立保存棋盘、步数和用时；切换模式或刷新后继续，自定义模式的当前尺寸会随存档恢复。
+- 切到 10×10 或任意自定义尺寸时，棋盘自动保持正方形并适配单屏；短横屏下 HUD 使用图标按钮以保持不溢出。
+
 ## Android Release 包
 
-当前源码版本为 **0.3.0**（versionCode `3`）。0.3.0 已在本机完成签名 release 构建，尚未上传 GitHub Release。
+当前源码版本为 **0.4.0**（versionCode `4`）。0.4.0 已在本机完成签名 release 构建，尚未上传 GitHub Release。
 
 | 项目 | 值 |
 | --- | --- |
 | 应用名 | 离线游戏合集 |
 | 应用 ID | `com.diesu.offlinegames` |
-| 版本 | `0.3.0`（versionCode `3`） |
+| 版本 | `0.4.0`（versionCode `4`） |
 | 最低系统 | Android 8.0（API 26） |
 | 编译 / 目标 SDK | API 37 |
 | 签名证书 | `CN=Offline Games, O=Diesu, C=CN` |
 | 证书 SHA-256 | `11393392eb34ee5f463b23f1040c789095667e472576086a12ab5643aed3c2d7` |
-| APK SHA-256 | `8e72de08bedce3f6efcd13badd01f5063e18cef1f9c45ac5e5bf2b5a88441c4f` |
+| APK SHA-256 | `5f9b68b55a5724f6f1a369285a09438b101af1e1833aed368491f9a51a23b696` |
 
-0.3.0 使用 v2 签名，非 debuggable，未申请 `INTERNET` 权限，约 1.5 MB，包含 Capacitor 9.2.1、2048、扫雷和数独。校验和安装：
+0.4.0 使用 v2 签名，非 debuggable，未申请 `INTERNET` 权限，约 1.5 MB，包含 Capacitor 9.2.1、2048、扫雷、数独和数字华容道。校验和安装：
 
 ```bash
-shasum -a 256 offline-games-0.3.0-release.apk
-adb install -r offline-games-0.3.0-release.apk
+shasum -a 256 offline-games-0.4.0-release.apk
+adb install -r offline-games-0.4.0-release.apk
 ```
 
-GitHub 上目前最新已发布的是 [`v0.2.0`](https://github.com/2426852837/offline-games-in-one/releases/tag/v0.2.0)：Capacitor 9.2.1，versionCode 2，包含 2048 和扫雷，尚未包含数独。
+GitHub 上目前最新已发布的是 [`v0.3.0`](https://github.com/2426852837/offline-games-in-one/releases/tag/v0.3.0)：Capacitor 9.2.1，versionCode 3，包含 2048、扫雷和数独，尚未包含数字华容道。
 
 如需开发调试，可运行 `npm run android:debug` 在本地生成调试包，不随仓库分发。debug 与 release 使用不同证书，同一设备需要先卸载 debug 包再安装 release 包。
 
@@ -108,7 +118,7 @@ GitHub 上目前最新已发布的是 [`v0.2.0`](https://github.com/2426852837/o
 - 图标与启动页由 `@capacitor/assets` 从 [`assets/logo.svg`](assets/logo.svg) 生成。
 - `AndroidManifest.xml` 不申请 `INTERNET` 权限，并禁用明文 HTTP。
 - 主题使用暖纸色背景、浅色系统栏；`MainActivity` 启用 edge-to-edge，System Bars 的 native inset 处理避免内容压住游戏页脚。
-- `@capacitor/app` 处理返回键：在 2048 或扫雷游戏页返回游戏大厅，在游戏大厅退出应用。
+- `@capacitor/app` 处理返回键：在任意游戏页返回游戏大厅，在游戏大厅退出应用。
 - 原生工程位于 [`android/`](android/)，业务代码仍在 `src/`。
 
 ### 构建 Android
@@ -130,7 +140,7 @@ npm run android:open     # 用 Android Studio 打开工程
 
 首次构建需要联网下载 Gradle 和 Maven 依赖。构建脚本会自动寻找 Android SDK 与 Android Studio 自带的 JDK，也可以在环境中覆盖 `ANDROID_HOME` / `JAVA_HOME`。
 
-Android 16（API 36）模拟器已验证 0.3.0 release APK：从 0.2.0 覆盖安装升级、飞行模式冷启动、首页 3 款可玩、进入数独、三档难度与 81 格，以及选择空格并用数字键填数。此前版本也验证了 2048、扫雷的暂停/续局与返回键流程。
+Android 16（API 36）模拟器已验证 0.4.0 release APK：从 0.3.0 覆盖安装升级、飞行模式冷启动、首页 4 款可玩、进入数字华容道并点击移动滑块。此前版本也验证了 2048、扫雷、数独的完成、暂停和续局流程。
 
 ## 本地运行
 
@@ -147,12 +157,12 @@ npm run preview   # 预览 dist/ 中的 H5 构建
 ## 检查命令
 
 ```bash
-npm test          # 62 个规则、存档与游戏测试
+npm test          # 80 个规则、存档与游戏测试
 npm run lint      # Oxlint
 npm run check     # Oxlint + test + build
 ```
 
-当前 Oxlint 结果为 31 个文件、162 条规则、0 warnings / 0 errors。测试位于 [`test/`](test/)，测试不放在源码目录。
+当前 Oxlint 结果为 39 个文件、162 条规则、0 warnings / 0 errors。测试位于 [`test/`](test/)，测试不放在源码目录。
 
 ## 目录与约定
 
@@ -186,6 +196,14 @@ src/
 │   ├── Sudoku.tsx                页面布局、难度选择和输入工具
 │   ├── SudokuBoard.tsx           数独棋盘
 │   └── sudoku.css
+├── games/sliding/
+│   ├── engine.ts                 可解打乱、移动规则与完成判定
+│   ├── storage.ts                按模式分槽的数字华容道存档
+│   ├── use-game.ts               移动、撤销、计时与新局
+│   ├── SlidingPuzzle.tsx         页面布局、模式切换和键盘操作
+│   ├── SlidingBoard.tsx          数字滑块棋盘
+│   ├── SlidingCustomForm.tsx     自定义边长输入
+│   └── sliding.css
 └── styles/
     ├── base.css                  外壳、分数区、响应式布局
     └── home.css                  游戏大厅首页
@@ -197,6 +215,7 @@ capacitor.config.json             Android 壳配置
 test/2048/                        engine.test.ts、storage.test.ts
 test/minesweeper/                 engine.test.ts、storage.test.ts
 test/sudoku/                      engine.test.ts、storage.test.ts
+test/sliding/                     engine.test.ts、storage.test.ts
 .oxlintrc.json                    Oxlint 配置
 .node-version                     Node 26.15.1
 vite.config.ts                    Vite、Vitest、路径别名
@@ -230,7 +249,7 @@ vite.config.ts                    Vite、Vitest、路径别名
 - 扫雷棋盘显式设置等分的行列轨道，插旗、翻开和数字内容不会改变任何行或格子的高度。
 - 扫雷棋盘外框与格子共用 `--mine-radius`，外框圆角为 `内边距 + 格子圆角` 的同心圆角；标记按钮切到「标记中」后立即高亮，不再被 hover 样式覆盖。
 
-Chrome 验证了 2048 在 320×568、360×640、375×667、390×844、412×915、844×390 横屏、667×375 横屏、1280×800 桌面和安全区场景；扫雷在 320×568、360×640、390×844、412×915、844×390 横屏、568×320 横屏、1280×800 桌面下验证了三种预设、自定义面板和放大模式；数独在 320×568、360×640、390×844、412×915、568×320、667×375、844×390 横屏、1280×800 桌面下验证了三种难度和输入控件。游戏页没有页面级滚动、内容越界或重叠；首页在内容超过一屏时仅 `.home` 内部滚动。还验证了：
+Chrome 验证了 2048 在 320×568、360×640、375×667、390×844、412×915、844×390 横屏、667×375 横屏、1280×800 桌面和安全区场景；扫雷在 320×568、360×640、390×844、412×915、844×390 横屏、568×320 横屏、1280×800 桌面下验证了三种预设、自定义面板和放大模式；数独在 320×568、360×640、390×844、412×915、568×320、667×375、844×390 横屏、1280×800 桌面下验证了三种难度和输入控件；数字华容道在同样的九档尺寸下验证了三档预设、自定义面板、2×2 和 10×10 棋盘。游戏页没有页面级滚动、内容越界或重叠；首页在内容超过一屏时仅 `.home` 内部滚动。还验证了：
 
 - 首页点击 2048 进入游戏、返回大厅、浏览器后退/前进，以及刷新后继续上局。
 - 触屏滑动、撤销、刷新后恢复、新游戏和键盘操作。
@@ -242,6 +261,7 @@ Chrome 验证了 2048 在 320×568、360×640、375×667、390×844、412×915�
 - 扫雷手动暂停使用覆盖整个视口的蒙层，冻结计时并禁用操作；蒙层内可继续游戏或返回游戏大厅。高级 30×16 放大后只有纵向滚动。
 - 扫雷棋盘外框与格子的同心圆角、标记按钮点击后的即时高亮，以及暂停蒙层返回大厅后的交互恢复均已验证。
 - 数独三档难度生成与唯一解校验、冲突高亮、笔记、擦除、撤销、新题、计时、完成判定、键盘输入，以及各难度独立续局和刷新后恢复均正常。
+- 数字华容道的预设与自定义尺寸、输入校验、点击与方向键移动、四向动画、撤销、步数计时、完成停表、新局、分模式续局和刷新恢复均正常。
 
 ## 当前范围
 
