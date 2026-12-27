@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRightIcon, FlagIcon } from '@/components/icons'
 import { loadBestScore, loadSession } from '@/games/2048/storage'
+import { FruitArt } from '@/games/watermelon/FruitArt'
 import '@/styles/home.css'
 
 interface HomeSnapshot {
@@ -26,6 +27,8 @@ const MINE_MINI_BOARD = [
 const SUDOKU_MINI_BOARD = [5, 3, 7, 6, 0, 2, 0, 8, 4] as const
 
 const SLIDING_MINI_BOARD = [1, 2, 3, 4, 0, 5, 7, 8, 6] as const
+
+const WATERMELON_MINI_BOARD = [1, 4, 3, 7, 10, 5, 2, 6, 8] as const
 
 const numberFormatter = new Intl.NumberFormat('zh-CN')
 
@@ -63,7 +66,7 @@ export function HomePage() {
       <section className="shelf" aria-labelledby="shelf-title">
         <div className="shelf__head">
           <h2 id="shelf-title">选择游戏</h2>
-          <span>4 款可玩</span>
+          <span>5 款可玩</span>
         </div>
 
         <Link
@@ -255,6 +258,48 @@ export function HomePage() {
 
           <div className="game-card__bottom">
             <span className="game-card__best">3 种尺寸 + 自定义</span>
+            <span className="game-card__cta">
+              进入游戏
+              <ArrowRightIcon />
+            </span>
+          </div>
+        </Link>
+
+        <Link
+          className="game-card game-card--watermelon game-card--compact"
+          to="/watermelon"
+          aria-label="进入合成大西瓜游戏"
+        >
+          <div className="game-card__top">
+            <span className="game-card__index">05</span>
+            <span className="game-card__type">
+              水果合成 <small>SUIKA</small>
+            </span>
+            <span className="game-card__status">
+              <i aria-hidden="true" />
+              可玩
+            </span>
+          </div>
+
+          <div className="game-card__main">
+            <div className="game-card__copy">
+              <h3 className="game-card__title">
+                合成大西瓜
+                <span aria-hidden="true">.</span>
+              </h3>
+              <p className="game-card__desc">相同水果，一碰就变大。</p>
+            </div>
+            <div className="mini-watermelon" aria-hidden="true">
+              {WATERMELON_MINI_BOARD.map((tier, index) => (
+                <span key={index} className="mini-watermelon__cell">
+                  <FruitArt tier={tier} />
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="game-card__bottom">
+            <span className="game-card__best">经典合并 · 最高分</span>
             <span className="game-card__cta">
               进入游戏
               <ArrowRightIcon />

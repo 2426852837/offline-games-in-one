@@ -16,6 +16,7 @@ import { Game2048 } from '@/games/2048/Game2048'
 import { Minesweeper } from '@/games/minesweeper/Minesweeper'
 import { SlidingPuzzle } from '@/games/sliding/SlidingPuzzle'
 import { Sudoku } from '@/games/sudoku/Sudoku'
+import { Watermelon } from '@/games/watermelon/Watermelon'
 import { HomePage } from '@/pages/HomePage'
 
 interface GameRoute {
@@ -44,6 +45,11 @@ const GAMES: GameRoute[] = [
     slug: 'sliding-puzzle',
     title: '数字华容道 · 离线游戏合集',
     Component: SlidingPuzzle,
+  },
+  {
+    slug: 'watermelon',
+    title: '合成大西瓜 · 离线游戏合集',
+    Component: Watermelon,
   },
 ]
 

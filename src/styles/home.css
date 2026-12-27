@@ -366,6 +366,13 @@
     linear-gradient(150deg, #493b2d 0%, #2e352d 52%, #1d2922 100%);
 }
 
+.game-card--watermelon {
+  background:
+    radial-gradient(110% 125% at 100% 0%, rgba(244, 130, 101, 0.22), transparent 50%),
+    radial-gradient(86% 115% at 0% 100%, rgba(76, 154, 108, 0.17), transparent 55%),
+    linear-gradient(150deg, #45343b 0%, #2e3030 52%, #1c2722 100%);
+}
+
 .game-card--compact {
   flex: 0 0 auto;
   min-height: clamp(144px, 20dvh, 172px);
@@ -528,6 +535,38 @@
   box-shadow: inset 0 0 0 1px rgba(255, 249, 237, 0.09);
 }
 
+.mini-watermelon {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: clamp(1px, 0.4vw, 3px);
+  width: clamp(66px, 21vw, 104px);
+  aspect-ratio: 1;
+  padding: clamp(4px, 0.9vw, 7px);
+  border: 1px solid rgba(255, 249, 237, 0.08);
+  border-radius: clamp(11px, 3vw, 17px);
+  background: rgba(255, 249, 237, 0.055);
+  box-shadow: inset 0 1px 2px rgba(3, 13, 9, 0.18);
+}
+
+.mini-watermelon__cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: clamp(4px, 1.3vw, 8px);
+  background: rgba(255, 249, 237, 0.055);
+  box-shadow: inset 0 0 0 1px rgba(255, 249, 237, 0.05);
+}
+
+.mini-watermelon__cell > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .upcoming {
   display: grid;
   flex: 0 0 auto;
@@ -667,6 +706,10 @@
   }
 
   .mini-sliding {
+    width: 68px;
+  }
+
+  .mini-watermelon {
     width: 68px;
   }
 
